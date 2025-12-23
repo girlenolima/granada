@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makarov Days</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <button id="menu-toggle" onclick="toggleSidebar()">
+        <span class="material-icons">menu</span>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <h2>Meus Projetos</h2>
+                <small>Makarov</small>
+            </div>
+            <button class="btn-reset" onclick="toggleSidebar()" title="Recolher Menu">
+                <span class="material-icons">chevron_left</span>
+            </button>
+        </div>
+        
+        <div class="sidebar-content">
+            <div class="top-actions">
+                <button class="btn-action btn-create" onclick="createNewProject()" title="Novo Projeto">
+                    <span class="material-icons">add_circle</span> Novo
+                </button>
+                <button class="btn-action btn-backup" onclick="downloadAllData()" title="Backup Geral">
+                    <span class="material-icons">inventory_2</span> Backup
+                </button>
+                <button class="btn-action btn-collapse" onclick="collapseAllProjects()" title="Minimizar Lista">
+                    <span class="material-icons">unfold_less</span>
+                </button>
+            </div>
+
+            <div id="projects-accordion">
+                </div>
+        </div>
+    </div>
+
+    <div class="main-view">
+        <div class="tree" id="tree-container">
+            <svg id="svg-connections"></svg>
+
+            <div class="class-card root-card" id="card-root" style="display: none;">
+                <div class="card-header">
+                    <span class="material-icons">rocket_launch</span>
+                    <span id="root-title-text" onclick="renameProject()" style="cursor: pointer; border-bottom: 1px dashed #ccc;">Projeto Raiz</span> 
+                    <span class="material-icons" style="font-size:14px; cursor:pointer; margin-left:5px;" onclick="renameProject()">edit</span>
+                </div>
+                <div class="card-body">
+                    <textarea id="root-note" oninput="saveRootNote(this.value)" placeholder="Objetivo do projeto..."></textarea>
+                    <div class="card-actions">
+                        <label class="switch-container">
+                            <input type="checkbox" id="root-check" onchange="toggleRootComplete(this.checked)">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Iniciar</span>
+                        </label>
+                        <button class="btn-icon btn-add" onclick="addNode('root')" title="Nova Fase">
+                            <span class="material-icons">add</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <ul id="tree-root"></ul>
+        </div>
+    </div>
+
+    <button class="fab-add" onclick="addNode('root')" title="Adicionar Nova Fase" id="fab-btn" style="display: none;">
+        <span class="material-icons">add</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
